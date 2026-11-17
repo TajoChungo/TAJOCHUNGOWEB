@@ -532,17 +532,26 @@
     (function step(now) {
       var k = Math.min(1, (now - t0) / dur);
       window.scrollTo(0, from + (to - from) * ease(k));
-      if (k < 1) requestAnimationFrame(step); else { animating = false; root.style.scrollBehavior = ""; }
+      if (k < 1) requestAnimationFrame(step); else { animating = false; animEnd = performance.now(); root.style.scrollBehavior = ""; }
     })(t0);
     return true;
   }
 
-  // Rueda / panel táctil: un gesto = una sección. Se espera a que pare la inercia antes de aceptar otro.
+  // Rueda / panel táctil: un gesto = una sección. La inercia del gesto anterior se ignora, pero un gesto
+  // nuevo se acepta aunque los eventos no paren nunca (rueda girando seguido o panel sin soltar):
+  // - pausa de más de 220 ms, o
+  // - cambio de sentido, o
+  // - golpe más fuerte que la inercia, que solo va bajando, o
+  // - pasados 450 ms desde que acabó la animación, un paso de rueda de verdad (la cola de inercia es floja).
+  var lastAbs = 0, lastDir = 0, animEnd = 0;
   addEventListener("wheel", function (e) {
     if (e.ctrlKey) return; // zoom
     var now = performance.now(), gap = now - lastWheel; lastWheel = now;
+    var d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY, a = Math.abs(d), dir = d > 0 ? 1 : d < 0 ? -1 : 0;
+    var prevAbs = lastAbs, prevDir = lastDir; lastAbs = a; if (dir) lastDir = dir;
     if (animating) { e.preventDefault(); return; }
-    if (gap > 220) armed = true;
+    if (!armed && (gap > 220 || (dir && prevDir && dir !== prevDir) || (a >= 12 && a > prevAbs * 1.6) ||
+        (now - animEnd > 450 && a >= 40))) armed = true;
     if (!armed) { if (inStory()) e.preventDefault(); return; }
     if (Math.abs(e.deltaY) < 3) return;
     if (go(e.deltaY > 0 ? 1 : -1)) { e.preventDefault(); armed = false; }
