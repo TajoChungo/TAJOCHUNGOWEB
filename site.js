@@ -166,7 +166,7 @@
    todo dentro de un eco corto y oscuro, como bajo el agua, y un compresor para que suene compacto. */
 (function () {
   var A = null, bus = null, wet = null, brown = null, white = null, toneNode = null, masterNode = null;
-  function isMuted() { try { return localStorage.getItem("tj-mute") === "1"; } catch (e) { return false; } }
+  function isMuted() { return true; } // 28/11/2026: la web va sin sonido (lo pidió Tajo). Para volver a ponerlo: leer localStorage "tj-mute" como antes
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function setup() {
     if (A) return A;
@@ -394,25 +394,30 @@
   a.addEventListener("click", function () { try { sessionStorage.setItem("tj-sea", "quiet"); } catch (e) {} });
 })();
 
-/* Botón de sonido: quita o pone todos los sonidos de la web (se recuerda para la próxima visita).
-   En la portada, además, el ambiente (madera que cruje y el mar) empieza con el primer clic o toque,
-   porque los navegadores no dejan sonar nada antes. */
+/* Botón de sonido: quitado el 28/11/2026 junto con el sonido (estaba aquí; se recupera desde git). */
+
+/* Portada: línea «Hoy» bajo el nombre, para saber de un vistazo si hay directo (hora de España).
+   Fijos: lunes, martes y jueves; domingo casi siempre. De 18:00 a 00:00. */
 (function () {
-  if (!window.TJSound) return;
-  var b = document.createElement("button"); b.type = "button"; b.className = "snd-btn";
-  var ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-  var OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-  function paint() { var m = window.TJSound.muted(); b.innerHTML = m ? OFF : ON; b.setAttribute("aria-pressed", m ? "true" : "false"); b.setAttribute("aria-label", m ? "Activar el sonido" : "Quitar el sonido"); b.title = m ? "Activar el sonido" : "Quitar el sonido"; b.classList.toggle("off", m); }
-  var portada = !!document.getElementById("st-story"), started = false;
-  function startAmbient() { if (!portada || started || window.TJSound.muted()) return; started = true; b.classList.remove("hint"); window.TJSound.ambient.start(); }
-  b.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var m = !window.TJSound.muted(); window.TJSound.setMuted(m); paint();
-    if (portada) { if (m) window.TJSound.ambient.stop(); else { started = false; startAmbient(); } }
-  });
-  paint(); document.body.appendChild(b);
-  if (portada && !window.TJSound.muted()) {
-    b.classList.add("hint"); // un brillo suave avisa de que hay sonido
-    ["pointerdown", "keydown", "touchend"].forEach(function (ev) { addEventListener(ev, startAmbient, { once: true, passive: true }); });
-  }
+  var el = document.getElementById("st-today");
+  if (!el) return;
+  try {
+    var f = new Intl.DateTimeFormat("en-GB", { weekday: "short", hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Madrid" }).formatToParts(new Date());
+    var wd = "", h = 0;
+    f.forEach(function (x) { if (x.type === "weekday") wd = x.value; if (x.type === "hour") h = +x.value; });
+    var d = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[wd];
+    var fijo = { 1: 1, 2: 1, 4: 1, 0: 1 };
+    var nombres = ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"];
+    var txt;
+    if (fijo[d]) {
+      txt = h < 18 ? "Hoy, LoL a las <b>18:00</b>" : "Hoy, LoL hasta las <b>00:00</b>";
+      if (d === 0) txt += " <i>(casi seguro)</i>";
+    } else {
+      var n = d; do { n = (n + 1) % 7; } while (!fijo[n]);
+      txt = "Próximo directo: " + (n === (d + 1) % 7 ? "mañana" : nombres[n]) + " a las <b>18:00</b>";
+    }
+    el.innerHTML = txt;
+    var live = document.getElementById("st-live");
+    el.hidden = !!(live && !live.hidden);
+  } catch (e) {}
 })();

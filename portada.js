@@ -228,33 +228,37 @@
     }
   }
 
-  /* Bitácora en lo más hondo: una columna que vamos bajando. Arriba el título y debajo,
-     uno bajo otro (en zigzag en el ordenador), los cuatro barriles. Cada gesto baja hasta el siguiente. */
-  var BIT_STOPS = [.71, .775, .85, .925, 1];
+  /* Bitácora en lo más hondo: una sola parada. Al llegar aparecen el título y los cuatro barriles
+     a la vez (en fila en el ordenador, 2×2 en el móvil), cada uno con un pequeño retraso. */
+  var BIT_STOPS = [1];
   window.__stBitStops = BIT_STOPS;
   var bitEl = $("st-ch3"), bitHead = bitEl.querySelector(".st-bit-head");
   var bitDoors = Array.prototype.slice.call(bitEl.querySelectorAll(".door"));
   var bitItems = [bitHead].concat(bitDoors);
-  function bitCam(P) { // en qué punto de la columna está la cámara (0 = título, 1..4 = barriles)
-    if (P <= BIT_STOPS[0]) return -1.15 + 1.15 * ss(seg(P, K, BIT_STOPS[0]));
-    for (var i = 1; i < BIT_STOPS.length; i++) if (P <= BIT_STOPS[i]) return i - 1 + (P - BIT_STOPS[i - 1]) / (BIT_STOPS[i] - BIT_STOPS[i - 1]);
-    return BIT_STOPS.length - 1;
-  }
   function bitacora(P) {
     var on = P > K - .01;
     if (on && window.__stPrepareBubbles) window.__stPrepareBubbles();
     bitEl.style.opacity = on ? 1 : 0; bitEl.style.visibility = on ? "visible" : "hidden";
     if (!on) return;
-    var c = bitCam(P), narrow = vw < 700, gap = vh * (narrow ? .54 : .52), side = narrow ? 0 : Math.min(vw * .2, 250);
+    var t = seg(P, K + .02, 1), narrow = vw < 700;
+    var sp = narrow ? vw * .48 : Math.min((vw - 40) / 4, 300);
     for (var k = 0; k < bitItems.length; k++) {
-      var el = bitItems[k], dist = Math.abs(k - c);
-      var y = (k - c) * gap + (k === 0 ? -vh * .04 : vh * .03);
-      var x = k === 0 ? 0 : (k % 2 ? -side : side);
-      var op = clamp(1 - (dist - .3) / .95, 0, 1) * (dist > 1.6 ? 0 : 1); // el de al lado se intuye, apagado
-      el.style.translate = "calc(-50% + " + x.toFixed(1) + "px) calc(-50% + " + y.toFixed(1) + "px)";
-      el.style.opacity = op.toFixed(3);
-      el.style.visibility = op < .01 ? "hidden" : "visible";
-      if (k) { el.style.pointerEvents = op > .6 ? "auto" : "none"; el.style.rotate = ((k - c) * (k % 2 ? 6 : -6)).toFixed(2) + "deg"; }
+      var el = bitItems[k], e = ss(seg(t, k ? .25 + (k - 1) * .1 : 0, k ? .8 + (k - 1) * .06 : .6));
+      var x, y;
+      if (k === 0) { x = 0; y = narrow ? -vh * .34 : -Math.max(vh * .27, 200); }
+      else if (narrow) { x = (k % 2 ? -.5 : .5) * sp; y = k < 3 ? -vh * .05 : vh * .25; }
+      else { x = (k - 2.5) * sp; y = vh * .1; }
+      y += (1 - e) * vh * .35;
+      // los barriles se alinean por arriba (si un título ocupa dos líneas, no descoloca su barril)
+      var ty = k ? "calc(" + (y - (narrow ? 110 : 170)).toFixed(1) + "px)" : "calc(-50% + " + y.toFixed(1) + "px)";
+      el.style.translate = "calc(-50% + " + x.toFixed(1) + "px) " + ty;
+      el.style.opacity = e.toFixed(3);
+      el.style.visibility = e < .01 ? "hidden" : "visible";
+      if (k) {
+        el.style.width = Math.min(narrow ? 220 : 260, sp - 8).toFixed(0) + "px";
+        el.style.pointerEvents = e > .6 ? "auto" : "none";
+        el.style.rotate = ((1 - e) * (k % 2 ? 8 : -8)).toFixed(2) + "deg";
+      }
     }
   }
 
@@ -285,7 +289,7 @@
   stage.classList.add("st-on");
   var bh = /^#bitacora(?:-(\d))?$/.exec(location.hash);
   if (bh && window.__stBitStops) {
-    var bn = Math.min(4, Math.max(0, +(bh[1] || 1))), run = story.offsetHeight - vh;
+    var bn = Math.min(window.__stBitStops.length - 1, Math.max(0, +(bh[1] || 1))), run = story.offsetHeight - vh;
     document.documentElement.style.scrollBehavior = "auto";
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     var toY = story.offsetTop + run * window.__stBitStops[bn];
@@ -351,8 +355,10 @@
   var prepared = false;
   function prepare() {
     if (prepared) return; prepared = true;
-    coverSnd = new Audio("media/burbujas-tapa.mp3"); coverSnd.preload = "auto"; coverSnd.volume = .8;
-    try { fetch("media/burbujas-destapa.mp3"); } catch (e) {}
+    if (!(window.TJSound && window.TJSound.muted())) { // sin sonido no se descargan los mp3
+      coverSnd = new Audio("media/burbujas-tapa.mp3"); coverSnd.preload = "auto"; coverSnd.volume = .8;
+      try { fetch("media/burbujas-destapa.mp3"); } catch (e) {}
+    }
     if (window.TJBubbles) window.TJBubbles.load();
     if (window.TJSound && window.TJSound.warm) window.TJSound.warm();
     if (!okVideo || innerWidth / innerHeight < 1.3) return; // el vídeo es apaisado: solo en pantallas anchas
@@ -505,7 +511,7 @@
 })();
 
 /* Portada por secciones: cada gesto hacia abajo (rueda, flecha, dedo) lleva sola a la siguiente parada,
-   y hacia arriba a la anterior. Paradas: camarote · horario · mi canal · bitácora */
+   y hacia arriba a la anterior. Paradas: camarote · horario · mi canal · bitácora (una sola, con los 4 barriles) */
 (function () {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var story = document.getElementById("st-story");

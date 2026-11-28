@@ -260,16 +260,21 @@ section.block { padding-block: 72px; position: relative; z-index: 2; }
 /* Horario de directos: suelto, sin recuadros */
 .sched { text-align: center; }
 .sched p { margin: 0; }
-.sched-days { display: flex; justify-content: center; gap: clamp(14px, 2.4vw, 26px); font-family: var(--f-label); font-weight: 700; font-size: 20px; letter-spacing: 1px; color: var(--ink); }
-.sched-days span { position: relative; }
+.sched-days { display: flex; justify-content: center; gap: clamp(12px, 2.8vw, 34px); font-family: var(--f-label); font-weight: 700; font-size: 26px; letter-spacing: 1px; color: var(--ink); }
+.sched-days span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sched-days b { font-weight: 700; }
+.sched-days small { font-size: 15px; font-weight: 700; letter-spacing: 1px; color: var(--glow); text-shadow: 0 0 10px rgba(111,245,216,0.55); }
 .sched-days .off { color: var(--mute); opacity: .45; }
+.sched-days .off small { color: var(--mute); text-shadow: none; }
+.sched-days .casi small { opacity: .6; }
+.sched-note { margin-top: 10px !important; font-size: 17px; color: var(--ink); opacity: .9; }
 .sched-days .today { color: var(--glow); text-shadow: 0 0 12px rgba(111,245,216,0.7); }
-.sched-days .today::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 8px var(--glow); }
+.sched-days .today::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 8px var(--glow); }
 .sched-days .today.off { color: var(--mute); text-shadow: none; }
 .sched-days .today.off::after { background: var(--mute); box-shadow: none; }
 .sched-time { margin-top: 22px !important; font-family: var(--f-label); font-weight: 700; font-size: clamp(52px, 8vw, 88px); line-height: 1; color: var(--glow); font-variant-numeric: tabular-nums; text-shadow: 0 0 22px rgba(111,245,216,0.4); white-space: nowrap; }
 .sched-time i { font-style: normal; color: var(--mute); text-shadow: none; font-weight: 500; }
-.sched-games { margin-top: 12px !important; font-family: var(--f-label); font-weight: 600; letter-spacing: 3px; text-transform: uppercase; font-size: 15px; color: var(--orange); }
+.sched-games { margin-top: 14px !important; font-family: var(--f-label); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; font-size: 18px; color: var(--orange); }
 /* Gráficas del historial */
 .tchart { position: relative; margin: 0; touch-action: pan-y; user-select: none; }
 .tchart-title { font-family: var(--f-label); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; color: var(--mute); margin: 0 0 8px 40px; }
@@ -596,7 +601,7 @@ header.top { view-transition-name: cabecera; }
 .st-ch > * { pointer-events: auto; }
 .st-ch h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(42px, 6vw, 72px); line-height: 1; margin: 0 0 26px; color: var(--orange);
   text-shadow: 0 0 6px rgba(240,138,44,.9), 0 0 22px rgba(240,138,44,.6), 0 0 60px rgba(240,138,44,.35); }
-.st-ch .sched-days span { display: inline-block; }
+.st-ch .sched-days span { display: inline-flex; }
 .st-ch .screen { width: min(88vw, 760px); background: none; border: 0; padding: 0; box-shadow: none; }
 .st-ch .frame { box-shadow: 0 0 0 1px rgba(111,245,216,.35), 0 0 40px rgba(111,245,216,.25), 0 30px 80px rgba(0,0,0,.55); }
 .st-ch .screen.is-live .frame { box-shadow: 0 0 0 1px rgba(255,79,79,.7), 0 0 50px rgba(255,79,79,.35), 0 30px 80px rgba(0,0,0,.55); }
@@ -636,3 +641,35 @@ html.from-sea.sea-in::after { opacity: 0; transition: opacity .6s ease-out; }
 .snd-btn.hint::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(111,245,216,.5); animation: snd-pulse 2.2s ease-out infinite; }
 @keyframes snd-pulse { 70% { box-shadow: 0 0 0 12px rgba(111,245,216,0); } 100% { box-shadow: 0 0 0 0 rgba(111,245,216,0); } }
 @media (prefers-reduced-motion: reduce) { .snd-btn.hint::after { animation: none; } }
+
+/* Horario en el móvil: la frase naranja en una sola línea */
+@media (max-width: 520px) { .sched-games { letter-spacing: 1px; font-size: 14px; white-space: nowrap; } .sched-days { font-size: 22px; } .sched-days small { font-size: 13px; } .sched-note { font-size: 15px; } }
+
+/* Horario: días con nombre, sueltos, sin líneas ni cajas */
+.sched-grid { gap: clamp(18px, 3.4vw, 40px) !important; margin-top: 4px; }
+.sched-grid span { gap: 8px !important; }
+.sched-grid b { font-size: 20px; letter-spacing: 2px; text-transform: uppercase; }
+.sched-grid small { font-size: 16px; }
+.sched-grid .today::after { bottom: -12px; }
+@media (max-width: 520px) { .sched-grid { gap: 13px !important; } .sched-grid b { font-size: 15px; letter-spacing: 1px; } .sched-grid small { font-size: 13px; } }
+
+/* Línea «Hoy» de la portada: suelta, sin caja */
+.st-today { margin: 14px 0 0; font-family: var(--f-label); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: clamp(14px, 1.4vw, 17px); color: var(--ink); text-shadow: 0 1px 2px rgba(8,17,19,.9), 0 0 14px rgba(8,17,19,.85); }
+.st-today b { color: var(--glow); font-weight: 700; text-shadow: 0 0 12px rgba(111,245,216,.6); }
+.st-today i { font-style: normal; color: var(--mute); text-transform: none; letter-spacing: .5px; }
+.st-today[hidden] { display: none; }
+@media (max-width: 520px) { .st-today { font-size: 12px; letter-spacing: 1px; } }
+
+/* Frase de debajo del horario: que «WoW» no se quede solo en el móvil */
+.sched-note { text-wrap: balance; }
+@media (max-width: 520px) { .sched-note { font-size: 14px !important; } }
+
+/* Bitácora con los 4 barriles a la vez: en el móvil, barriles más pequeños y sin la frase larga */
+@media (max-width: 699px) {
+  .st-bit .pool { height: 150px; }
+  .st-bit .bob { width: 120px; margin-left: -60px; bottom: 14px; }
+  .st-bit .barrel-face { width: 64px; height: 64px; }
+  .st-bit .door h3 { font-size: 22px; }
+  .st-bit .door p { display: none; }
+}
+.st-bit-lede { text-wrap: balance; }

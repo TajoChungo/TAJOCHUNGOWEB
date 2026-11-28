@@ -62,6 +62,7 @@
         <span class="tag">OTP Gangplank · Streamer español</span>
         <h1>Tajochungo</h1>
         <p class="motto">— Un Tajo de oreja a oreja —</p>
+        <p class="st-today" id="st-today" hidden></p>
         <nav class="st-socials" aria-label="Mis redes">
           <a class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch"><svg><use href="#i-twitch"/></svg></a>
           <a class="dc" href="https://discord.gg/3dnbpVxPGH" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg><use href="#i-discord"/></svg></a>
@@ -88,9 +89,10 @@
       <div class="st-layer st-ch" id="st-ch1">
         <div class="sched" id="horario">
           <h2>Horario</h2>
-          <p class="sched-days" id="week" aria-label="Todos los días menos el miércoles"><span data-dia="1">L</span><span data-dia="2">M</span><span data-dia="3" class="off">X</span><span data-dia="4">J</span><span data-dia="5">V</span><span data-dia="6">S</span><span data-dia="0">D</span></p>
+          <p class="sched-days sched-grid" id="week" aria-label="LoL fijo lunes, martes y jueves; el domingo casi siempre; miércoles, viernes y sábado, a veces otra cosa"><span data-dia="1"><b>Lun</b><small>LoL</small></span><span data-dia="2"><b>Mar</b><small>LoL</small></span><span data-dia="3" class="off"><b>Mié</b><small>¿?</small></span><span data-dia="4"><b>Jue</b><small>LoL</small></span><span data-dia="5" class="off"><b>Vie</b><small>¿?</small></span><span data-dia="6" class="off"><b>Sáb</b><small>¿?</small></span><span data-dia="0" class="casi"><b>Dom</b><small>LoL</small></span></p>
           <p class="sched-time">18:00 <i>–</i> 00:00</p>
-          <p class="sched-games">LoL y WoW</p>
+          <p class="sched-games">LoL fijo · domingo casi siempre</p>
+          <p class="sched-note">Los demás días, puede que haya directo de LoL o WoW</p>
         </div>
       </div>
 
@@ -186,6 +188,7 @@
     el.textContent = live ? "En directo" : "Offline";
     document.getElementById("tw-card").classList.toggle("is-live", live);
     document.getElementById("st-live").hidden = !live;
+    var hoy = document.getElementById("st-today"); if (hoy && hoy.textContent) hoy.hidden = live;
     if (live === current) return;
     current = live;
     var old = frame.querySelector(".player");
