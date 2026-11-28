@@ -421,3 +421,29 @@
     el.hidden = !!(live && !live.hidden);
   } catch (e) {}
 })();
+
+
+/* Redes visibles: nombre bajo cada icono y las mismas redes al final de la Bitácora y en el pie
+   de todas las páginas (la gente decía que no las veía). Los iconos salen del mismo dibujo que la portada. */
+(function () {
+  var REDES = [["tw", "https://www.twitch.tv/tajochungo", "Twitch", "twitch"], ["dc", "https://discord.gg/3dnbpVxPGH", "Discord", "discord"], ["yt", "https://www.youtube.com/@Tajochungo", "YouTube", "youtube"], ["tt", "https://www.tiktok.com/@tajochungo", "TikTok", "tiktok"], ["ig", "https://www.instagram.com/tajochungo", "Instagram", "instagram"], ["xx", "https://x.com/tajochungo", "X", "x"], ["sp", "https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri", "Spotify", "spotify"]];
+  if (REDES.some(function (r) { return !document.getElementById("i-" + r[3]); })) { var d = document.createElement("div"); d.innerHTML = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><symbol id=\"i-twitch\" viewBox=\"0 0 24 24\"><path d=\"M4.3 2 3 5.4v13.8h4.7V22h2.6l2.7-2.8h3.9l5.2-5.2V2H4.3Zm15.5 11.1-2.9 2.9h-4.7l-2.6 2.6V16H5.6V3.8h14.2v9.3ZM16.9 7v5.2h-1.8V7h1.8Zm-4.9 0v5.2h-1.8V7H12Z\"/></symbol><symbol id=\"i-youtube\" viewBox=\"0 0 24 24\"><path d=\"M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-4.8.5-4.8s0-3.2-.5-4.8ZM9.8 15V9l5.8 3-5.8 3Z\"/></symbol><symbol id=\"i-tiktok\" viewBox=\"0 0 24 24\"><path d=\"M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.7a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z\"/></symbol><symbol id=\"i-instagram\" viewBox=\"0 0 24 24\"><path d=\"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 1.8c-2.8 0-3.1 0-4.2.1-4 .2-5.7 1.9-5.9 5.9C1.8 8.9 1.8 9.2 1.8 12s0 3.1.1 4.2c.2 4 1.9 5.7 5.9 5.9 1.1.1 1.4.1 4.2.1s3.1 0 4.2-.1c4-.2 5.7-1.9 5.9-5.9.1-1.1.1-1.4.1-4.2s0-3.1-.1-4.2c-.2-4-1.9-5.7-5.9-5.9-1.1-.1-1.4-.1-4.2-.1Zm0 1.8c2.7 0 3 0 4.1.1 2.8.1 4 1.4 4.1 4.1.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.7-1.4 4-4.1 4.1-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.8-.1-4-1.4-4.1-4.1-.1-1.1-.1-1.4-.1-4.1s0-3 .1-4.1c.1-2.7 1.4-4 4.1-4.1 1.1-.1 1.4-.1 4.1-.1Z\"/></symbol><symbol id=\"i-spotify\" viewBox=\"0 0 24 24\"><path d=\"M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.4-2.1-10.6-1.2a.75.75 0 1 1-.3-1.5c4.6-1 8.6-.6 11.7 1.4.4.2.5.7.2 1.05Zm1.5-3.3a.94.94 0 0 1-1.3.3c-3.2-2-8.1-2.6-11.9-1.4a.94.94 0 1 1-.55-1.8c4.3-1.3 9.7-.7 13.4 1.6.45.3.6.9.3 1.3Zm.1-3.4C15.3 8.3 8.9 8.1 5.2 9.2a1.1 1.1 0 1 1-.65-2.15c4.3-1.3 11.3-1.05 15.7 1.55a1.1 1.1 0 1 1-1.15 1.95Z\"/></symbol><symbol id=\"i-x\" viewBox=\"0 0 24 24\"><path d=\"M17.8 2.5h3.3l-7.2 8.2 8.4 11.1h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2Zm-1.2 17.4h1.8L7.1 4.4H5.1l11.5 15.5Z\"/></symbol><symbol id=\"i-discord\" viewBox=\"0 0 24 24\"><path d=\"M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z\"/></symbol></svg>"; document.body.insertBefore(d.firstChild, document.body.firstChild); }
+  function nav(extra) {
+    var n = document.createElement("nav"); n.className = "st-socials con-nombre " + (extra || ""); n.setAttribute("aria-label", "Mis redes");
+    n.innerHTML = REDES.map(function (r) {
+      return '<a class="' + r[0] + '" href="' + r[1] + '" target="_blank" rel="noopener" aria-label="' + r[2] + '"><svg><use href="#i-' + r[3] + '"/></svg><span>' + r[2] + '</span></a>';
+    }).join("");
+    return n;
+  }
+  // portada: añadir el nombre a los iconos que ya hay
+  document.querySelectorAll(".st-title .st-socials a").forEach(function (a) {
+    var s = document.createElement("span"); s.textContent = a.getAttribute("aria-label"); a.appendChild(s); a.removeAttribute("title");
+  });
+  var tn = document.querySelector(".st-title .st-socials"); if (tn) tn.classList.add("con-nombre");
+  // al final de la Bitácora, bajo el texto de arriba
+  var lede = document.querySelector(".st-bit-lede");
+  if (lede) { var t = document.createElement("p"); t.className = "redes-titulo"; t.textContent = "Sígueme"; lede.after(t); t.after(nav("en-bitacora")); }
+  // en el pie de todas las páginas
+  var f = document.querySelector("footer .wrap");
+  if (f) f.insertBefore(nav("en-pie"), f.children[1] || null);
+})();

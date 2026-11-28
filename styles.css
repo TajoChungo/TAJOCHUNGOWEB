@@ -673,3 +673,28 @@ html.from-sea.sea-in::after { opacity: 0; transition: opacity .6s ease-out; }
   .st-bit .door p { display: none; }
 }
 .st-bit-lede { text-wrap: balance; }
+
+/* Redes con nombre: iconos más grandes y su nombre debajo, sueltos (sin cajas) */
+.st-socials.con-nombre { gap: 6px clamp(6px, 1.6vw, 18px); }
+.st-socials.con-nombre a { width: auto; height: auto; min-width: 58px; padding: 6px 4px; border-radius: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; }
+.st-socials.con-nombre svg { width: 30px; height: 30px; }
+.st-socials.con-nombre span { font-family: var(--f-label); font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); opacity: .85; text-shadow: 0 1px 2px rgba(8,17,19,.9); }
+.st-socials.con-nombre a:hover span { opacity: 1; }
+.redes-titulo { margin: 26px 0 0; font-family: var(--f-label); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; font-size: 14px; color: var(--orange); }
+.st-socials.en-bitacora { margin-top: 10px; }
+.st-socials.en-pie { margin: 0; }
+.st-socials.en-pie svg { width: 24px; height: 24px; }
+footer .wrap { justify-content: center; text-align: center; flex-direction: column; gap: 14px; }
+@media (max-width: 520px) {
+  .st-socials.con-nombre { gap: 4px 2px; }
+  .st-socials.con-nombre { flex-wrap: nowrap; }
+  .st-socials.con-nombre a { min-width: 0; width: 45px; padding: 4px 0; }
+  .st-socials.con-nombre svg { width: 26px; height: 26px; }
+  .st-socials.con-nombre span { font-size: 9px; letter-spacing: 0; }
+}
+
+/* Redes con más brillo (cada una de su color), para que se vean sobre el fondo oscuro */
+.st-socials.con-nombre svg { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c) 90%, transparent)) drop-shadow(0 0 12px color-mix(in srgb, var(--c) 55%, transparent)) drop-shadow(0 1px 2px rgba(0,0,0,.9)); }
+.st-socials.con-nombre a.tt svg { filter: drop-shadow(-1px 0 0 #25f4ee) drop-shadow(1px 0 0 #fe2c55) drop-shadow(0 0 10px rgba(37,244,238,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.9)); }
+.st-socials.con-nombre span { color: color-mix(in srgb, var(--c) 45%, var(--ink)); opacity: 1; }
+.st-socials.con-nombre a:hover svg, .st-socials.con-nombre a:focus-visible svg { filter: drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 18px color-mix(in srgb, var(--c) 70%, transparent)) drop-shadow(0 1px 2px rgba(0,0,0,.9)); }
