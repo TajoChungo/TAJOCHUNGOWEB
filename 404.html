@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="/avatar.png">
 <meta name="theme-color" content="#081113">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=EB+Garamond:wght@500&display=swap">
 <link rel="stylesheet" href="/styles.css?v=9">
 <style>
 html, body { margin: 0; min-height: 100%; scrollbar-gutter: auto; background: #081113; overflow-x: hidden; }
@@ -36,6 +36,8 @@ body::before, body::after { display: none; }
 .tele video, .tele iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
 .tele [hidden] { display: none; }
 .estado { font-family: "IM Fell English", Georgia, serif; font-size: 19px; color: #c9dcd8; margin: 12px 0 0; text-decoration: none; text-shadow: 0 1px 2px #000; }
+.num { font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-variant-numeric: lining-nums; }
+.horario { font-family: "IM Fell English", Georgia, serif; font-size: 19px; line-height: 1.4; color: var(--orange); margin: 4px 0 0; text-shadow: 0 1px 2px #000; }
 .estado.on { color: var(--live); }
 .estado:hover { color: var(--glow); }
 .obra .st-socials { margin-top: 18px; }
@@ -61,6 +63,7 @@ body::before, body::after { display: none; }
     <video id="off" src="/media/offline.mp4" poster="/media/offline-poster.webp" muted loop playsinline autoplay></video>
   </div>
   <a class="estado" id="estado" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener">Ahora no estoy en directo</a>
+  <p class="horario">De vacaciones, vuelvo el <span class="num">14</span>... o <span class="num">15</span></p>
         <nav class="st-socials con-nombre" aria-label="Mis redes">
           <a class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener" aria-label="Twitch"><svg><use href="#i-twitch"/></svg><span>Twitch</span></a>
           <a class="dc" href="https://discord.gg/3dnbpVxPGH" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#i-discord"/></svg><span>Discord</span></a>
