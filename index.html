@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tajochungo</title>
-<meta name="description" content="La web está en reformas, disculpa las molestias.">
+<meta name="description" content="Tajochungo, OTP Gangplank. Directos de LoL en español: cuándo hay directo, mi Discord, mis emotes y redes.">
 <link rel="canonical" href="https://tajochungo.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tajochungo.com/">
 <meta property="og:title" content="Tajochungo">
-<meta property="og:description" content="La web está en reformas, disculpa las molestias.">
+<meta property="og:description" content="Tajochungo, OTP Gangplank. Directos de LoL en español: cuándo hay directo, mi Discord, mis emotes y redes.">
 <meta property="og:image" content="https://tajochungo.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,29 +20,129 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=EB+Garamond:wght@500&display=swap">
 <link rel="stylesheet" href="/styles.css?v=9">
 <style>
-html, body { margin: 0; min-height: 100%; scrollbar-gutter: auto; background: #081113; overflow-x: hidden; }
+html, body { margin: 0; scrollbar-gutter: auto; background: #081113; overflow-x: hidden; }
 body::before, body::after { display: none; }
 .fondo { position: fixed; inset: 0; background: url(/media/madera.jpg) center top / max(1440px, 100vw) auto; }
 .fondo::after { content: ""; position: absolute; inset: 0;
   background: radial-gradient(ellipse at center, rgba(8,17,19,.15) 0%, rgba(8,17,19,.4) 55%, rgba(8,17,19,.85) 100%); }
-.obra { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 24px 16px; box-sizing: border-box; }
-.obra h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(54px, min(8vw, 12vh), 104px); line-height: .95; margin: 0;
+.fell { font-family: "IM Fell English", Georgia, serif; }
+.num { font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-variant-numeric: lining-nums; }
+main { position: relative; text-align: center; padding: 0 16px; box-sizing: border-box; }
+section { max-width: 820px; margin: 0 auto; padding: clamp(56px, 9vh, 96px) 0 0; }
+h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(38px, 5vw, 54px); line-height: 1; margin: 0 0 18px;
+  color: var(--orange); text-shadow: 0 0 6px rgba(240,138,44,.9), 0 0 22px rgba(240,138,44,.55), 0 2px 4px #000; }
+p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
+
+/* Cinta de redes */
+.cinta { margin: 0 -16px; overflow: hidden; height: 46px; display: flex; align-items: center;
+  background: linear-gradient(90deg, transparent, rgba(8,17,19,.72) 12%, rgba(8,17,19,.72) 88%, transparent);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.cinta-mueve { display: flex; width: max-content; animation: cinta 38s linear infinite; }
+.cinta:hover .cinta-mueve { animation-play-state: paused; }
+.tira { display: flex; align-items: center; }
+.tira a { --c: var(--ink); display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; font-family: "IM Fell English", Georgia, serif; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; transition: color .2s; }
+.tira a svg { width: 18px; height: 18px; fill: var(--c); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 65%, transparent)); }
+.tira a:hover { color: var(--c); }
+.tira .tw { --c: #a970ff; } .tira .dc { --c: #7983f5; } .tira .yt { --c: #ff4b4b; } .tira .tt { --c: #e9fefd; } .tira .ig { --c: #f56040; } .tira .xx { --c: #e7e9ea; } .tira .sp { --c: #1ed760; }
+.tira .lol { color: #e8c37a; } .tira .lol:hover { color: #ffd98f; }
+.tira .ml { color: var(--glow); text-shadow: 0 0 10px rgba(111,245,216,.45); }
+.tira a + a::before { content: "✦"; color: var(--orange); opacity: .7; margin-right: 22px; margin-left: -22px; font-size: 12px; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
+/* Cabecera */
+.cabeza { min-height: calc(100vh - 46px); min-height: calc(100svh - 46px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 0 0; max-width: none; }
+.cabeza h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(54px, min(8vw, 12vh), 104px); line-height: .95; margin: 0;
   color: var(--glow); text-shadow: 0 0 26px rgba(111,245,216,.45), 0 2px 6px #000; }
-.obra .aviso { font-family: "IM Fell English", Georgia, serif; font-size: clamp(21px, 2vw, 26px); line-height: 1.4; color: var(--ink);
-  margin: 12px 0 22px; text-shadow: 0 1px 2px #000, 0 0 14px #081113; text-wrap: balance; }
-.obra .aviso b { color: var(--orange); font-weight: 400; }
-.tele { position: relative; width: min(760px, 100%, 84vh); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 0 60px rgba(111,245,216,.22); }
+.tajo { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.2; color: var(--ink); margin: 8px 0 20px; font-style: italic; }
+.lema { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.4; color: #c9dcd8; margin: 6px 0 20px; text-wrap: balance; }
+.lema b { color: var(--orange); font-weight: 400; }
+.tele { position: relative; width: min(760px, 100%, 84vh); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 0 60px rgba(111,245,216,.22); margin: 0 auto; }
 .tele video, .tele iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
 .tele [hidden] { display: none; }
-.estado { font-family: "IM Fell English", Georgia, serif; font-size: 19px; color: #c9dcd8; margin: 12px 0 0; text-decoration: none; text-shadow: 0 1px 2px #000; }
-.num { font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-variant-numeric: lining-nums; }
-.horario { font-family: "IM Fell English", Georgia, serif; font-size: 19px; line-height: 1.4; color: var(--orange); margin: 4px 0 0; text-shadow: 0 1px 2px #000; }
-.estado.on { color: var(--live); }
+.estado { display: inline-block; font-size: 19px; color: #c9dcd8; margin: 12px 0 0; text-decoration: none; text-shadow: 0 1px 2px #000; transition: color .2s, text-shadow .2s; }
+.estado.on { color: var(--live); text-shadow: 0 0 12px rgba(255,79,79,.6), 0 1px 2px #000; }
 .estado:hover { color: var(--glow); }
-.obra .st-socials { margin-top: 18px; }
-.obra .st-socials a span { font-family: "IM Fell English", Georgia, serif; font-weight: 400; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); }
-@media (max-width: 520px) { .obra .st-socials { flex-wrap: wrap; gap: 14px 0; max-width: 340px; } .obra .st-socials a { width: 80px; } .obra .st-socials a span { font-size: 15px; } }
+.ir-twitch { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-family: var(--f-display); font-size: clamp(26px, 3vw, 34px); line-height: 1; color: #b98bff; text-decoration: none;
+  text-shadow: 0 0 8px rgba(169,112,255,.9), 0 0 24px rgba(169,112,255,.5), 0 2px 4px #000; transition: transform .2s, filter .2s; }
+.ir-twitch svg { width: .95em; height: .95em; fill: currentColor; filter: drop-shadow(0 0 8px rgba(169,112,255,.8)); }
+.ir-twitch:hover, .ir-twitch:focus-visible { transform: translateY(-3px); filter: brightness(1.25); }
+.bajar { margin-top: clamp(14px, 4vh, 40px); font-size: 17px; color: #c9dcd8; text-decoration: none; text-shadow: 0 1px 2px #000; transition: color .2s; }
+.bajar b { display: block; margin: 0 auto; font-family: "Segoe UI Symbol", "Noto Sans Symbols", serif; font-size: 30px; line-height: 1; font-weight: 400; color: var(--brass); text-shadow: 0 0 10px rgba(0,0,0,.6); animation: flota 1.8s ease-in-out infinite; }
+.bajar:hover b { filter: brightness(1.3); }
+
+/* Cuándo hay directo */
+.rabo { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.15; color: var(--ink); margin: 0 0 10px; }
+.rabo b { color: var(--orange); font-weight: 400; text-shadow: 0 0 8px rgba(240,138,44,.8), 0 0 22px rgba(240,138,44,.45), 0 2px 4px #000; }
+.extra { font-size: 19px; color: #c9dcd8; margin: 0 auto; max-width: 32em; text-wrap: balance; }
+.avisos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin: 18px 0 0; }
+.avisos a { display: inline-flex; align-items: center; gap: 9px; font-size: 22px; text-decoration: none; transition: transform .2s, filter .2s; }
+.avisos svg { width: 22px; height: 22px; fill: currentColor; }
+.avisos .a-dc { color: #8d96ff; text-shadow: 0 0 10px rgba(121,131,245,.7), 0 1px 2px #000; } .avisos .a-dc svg { filter: drop-shadow(0 0 6px rgba(121,131,245,.8)); }
+.avisos .a-ig { color: #ff7a5c; text-shadow: 0 0 10px rgba(245,96,64,.6), 0 1px 2px #000; } .avisos .a-ig svg { filter: drop-shadow(0 0 6px rgba(245,96,64,.7)); }
+.avisos a:hover, .avisos a:focus-visible { transform: translateY(-2px); filter: brightness(1.25); }
+
+/* Discord */
+.muelle .intro { font-size: clamp(20px, 2vw, 24px); color: var(--ink); margin: 0 0 6px; }
+.cifras { font-size: 19px; color: #c9dcd8; margin: 0 0 4px; }
+.cifras .vivos { color: #5fe08a; text-shadow: 0 0 10px rgba(95,224,138,.5), 0 1px 2px #000; }
+.hay { list-style: none; margin: 18px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; max-width: 760px; gap: 4px 24px; font-size: 19px; color: var(--orange); }
+.hay li { text-shadow: 0 0 8px rgba(240,138,44,.45), 0 1px 2px #000; }
+.dc-icono { display: block; width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px; box-shadow: 0 0 0 2px rgba(121,131,245,.8), 0 0 26px rgba(121,131,245,.55); }
+.sub { margin-top: 16px; } .sub b { color: var(--orange); font-weight: 400; }
+.entrar { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; font-family: var(--f-display); font-size: clamp(30px, 3.6vw, 40px); line-height: 1; color: #8d96ff; text-decoration: none;
+  text-shadow: 0 0 8px rgba(121,131,245,.9), 0 0 24px rgba(121,131,245,.55), 0 2px 4px #000; transition: transform .2s, filter .2s; }
+.entrar svg { width: 1em; height: 1em; fill: currentColor; filter: drop-shadow(0 0 8px rgba(121,131,245,.8)); }
+.entrar:hover, .entrar:focus-visible { transform: translateY(-3px); filter: brightness(1.25); }
+
+/* Bitácora (cuadros de directos) */
+.cal-marco { overflow-x: auto; margin: 22px auto 0; max-width: 100%; scrollbar-width: none; }
+.cal-marco::-webkit-scrollbar { display: none; }
+.cal { display: inline-grid; grid-auto-flow: column; grid-template-rows: 18px repeat(7, var(--q)); grid-auto-columns: var(--q); gap: var(--g); --q: 22px; --g: 5px; text-align: left; }
+.cal .mes { grid-row: 1; font-family: "IM Fell English", Georgia, serif; font-size: 14px; line-height: 1; color: #c9dcd8; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+.cal .d, .cal-ley i { border-radius: 4px; background: rgba(233,243,240,.07); }
+.cal .d.n1, .cal-ley .n1 { background: rgba(240,138,44,.35); }
+.cal .d.n2, .cal-ley .n2 { background: rgba(240,138,44,.6); }
+.cal .d.n3, .cal-ley .n3 { background: rgba(240,138,44,.85); box-shadow: 0 0 8px rgba(240,138,44,.45); }
+.cal .d.n4, .cal-ley .n4 { background: #ffa246; box-shadow: 0 0 12px rgba(255,162,70,.7); }
+.cal .d.hoy { outline: 1px solid var(--glow); outline-offset: 1px; }
+.cal .d.fut { visibility: hidden; }
+.cal-ley { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 15px; color: #c9dcd8; margin: 14px 0 0; }
+.cal-ley i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; }
+.cal-ley i:first-child { margin-left: 6px; } .cal-ley i:last-child { margin-right: 6px; }
+.cifras-tt { font-size: 19px; color: var(--ink); margin: 18px 0 0; }
+.cifras-tt b { color: var(--orange); font-weight: 400; text-shadow: 0 0 8px rgba(240,138,44,.6), 0 1px 2px #000; }
+.tt-link { display: inline-block; margin-top: 10px; font-size: 19px; color: var(--glow); text-decoration: none; text-shadow: 0 0 10px rgba(111,245,216,.45), 0 1px 2px #000; transition: text-shadow .2s; }
+.tt-link:hover { text-shadow: 0 0 18px rgba(111,245,216,.9), 0 1px 2px #000; }
+
+/* Emotes */
+.emotes { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(6px, 2vw, 18px); max-width: 820px; }
+.emotes li { animation: flota 3.2s ease-in-out infinite; animation-delay: calc(var(--d) * -1); }
+.emotes img { width: 100%; height: auto; display: block; transition: transform .25s;
+  -webkit-mask: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-composite: source-in; mask: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+.emotes img:hover { transform: scale(1.25) rotate(-4deg); }
+.nota { font-size: 18px; color: #c9dcd8; margin: 16px 0 0; }
+
+/* Quién soy */
+.yo p { font-size: clamp(19px, 1.9vw, 22px); line-height: 1.55; color: var(--ink); margin: 0 auto 14px; max-width: 34em; text-wrap: pretty; }
+.yo p b { color: var(--orange); font-weight: 400; }
+
+/* Redes */
+.redes .st-socials { margin-top: 4px; }
+.redes .st-socials a span { font-family: "IM Fell English", Georgia, serif; font-weight: 400; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.correo { display: inline-block; margin-top: 22px; font-size: 20px; color: var(--glow); text-decoration: none; text-shadow: 0 0 10px rgba(111,245,216,.45), 0 1px 2px #000; transition: text-shadow .2s; }
+.correo:hover { text-shadow: 0 0 18px rgba(111,245,216,.9), 0 1px 2px #000; }
+.pie { font-size: 15px; color: rgba(233,243,240,.5); padding: 64px 0 28px; margin: 0; }
+
+@keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .emotes li, .bajar b, .cinta-mueve { animation: none; } }
+@media (max-width: 620px) {
+  .cal { --q: 10px; --g: 3px; grid-template-rows: 14px repeat(7, var(--q)); } .cal .d { border-radius: 2px; } .cal .mes { font-size: 11px; }
+  .hay { font-size: 17px; gap: 2px 18px; }
+  .emotes { grid-template-columns: repeat(4, 1fr); max-width: 360px; }
+    .redes .st-socials { flex-wrap: wrap; gap: 14px 0; max-width: 340px; margin-left: auto; margin-right: auto; }
+  .redes .st-socials a { width: 80px; } .redes .st-socials a span { font-size: 15px; }
+}
 </style>
 </head>
 <body>
@@ -56,23 +156,103 @@ body::before, body::after { display: none; }
   <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol>
 </svg>
 <div class="fondo" aria-hidden="true"></div>
-<main class="obra">
-  <h1>Tajochungo</h1>
-  <p class="aviso">La web está <b>en reformas</b>, disculpa las molestias</p>
-  <div class="tele" id="tele">
-    <video id="off" src="/media/offline.mp4" poster="/media/offline-poster.webp" muted loop playsinline autoplay></video>
-  </div>
-  <a class="estado" id="estado" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener">Ahora no estoy en directo</a>
-  <p class="horario">De vacaciones, vuelvo el lunes <span class="num">14</span></p>
-        <nav class="st-socials con-nombre" aria-label="Mis redes">
+<main>
+<div class="cinta" aria-label="Mis redes y contacto">
+  <div class="cinta-mueve"><div class="tira"><a class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Twitch</a><a class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a><a class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#i-x"/></svg></a><a class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a><a class="lol" href="https://www.op.gg/summoners/euw/Barril%20Senil-TTV" target="_blank" rel="noopener">Mi LoL · Barril Senil</a><a class="ml" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a></div><div class="tira" aria-hidden="true"><a tabindex="-1" class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Twitch</a><a tabindex="-1" class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a><a tabindex="-1" class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a><a tabindex="-1" class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a tabindex="-1" class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a tabindex="-1" class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#i-x"/></svg></a><a tabindex="-1" class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a><a tabindex="-1" class="lol" href="https://www.op.gg/summoners/euw/Barril%20Senil-TTV" target="_blank" rel="noopener">Mi LoL · Barril Senil</a><a tabindex="-1" class="ml" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a></div></div>
+</div>
+  <section class="cabeza">
+    <h1>Tajochungo</h1>
+    <p class="tajo fell">Un tajo de oreja a oreja</p>
+    <div class="tele" id="tele">
+      <video id="off" src="/media/offline.mp4" poster="/media/offline-poster.webp" muted loop playsinline autoplay></video>
+    </div>
+    <a class="estado fell" id="estado" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener">Ahora no estoy en directo</a>
+    <a class="ir-twitch" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Ir a mi Twitch</a>
+    <a class="bajar" href="#horario" aria-label="Bajar"><b aria-hidden="true">⚓︎</b></a>
+  </section>
+
+  <section id="horario" class="cuando">
+    <h2>¿Cuándo hay directo?</h2>
+    <p class="rabo fell">Cuando me sale <b>del rabo</b></p>
+    <p class="extra fell">No tengo horario fijo, así que aviso cada vez que me pongo. Para no perdértelo:</p>
+    <p class="avisos fell"><a class="a-dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Métete en el Muelle</a><a class="a-ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Sígueme en Instagram</a></p>
+  </section>
+
+  <section id="discord" class="muelle">
+    <img class="dc-icono" id="dc-icono" alt="" width="96" height="96" hidden>
+    <h2>El Muelle</h2>
+    <p class="intro fell">Mi Discord, donde seguimos cuando se apaga el directo</p>
+    <p class="cifras fell" id="dc-cifras" hidden><span class="num" id="dc-total"></span> piratas · <span class="vivos"><span class="num" id="dc-vivos"></span> conectados ahora</span></p>
+    <ul class="hay fell">
+      <li>Aviso de cada directo</li>
+      <li>Clips del canal</li>
+      <li>Busco dúo para LoL</li>
+      <li>Hermandad de WoW</li>
+      <li>Warhammer</li>
+      <li>Memes</li>
+      <li>Radio con temazos</li>
+      <li>Voz para jugar juntos</li>
+    </ul>
+    <p class="extra sub fell">¿Eres sub en Twitch? En el Muelle tienes tu rol, <b>Tajochunger</b>, y puedes usar mis emotes</p>
+    <a class="entrar" id="dc-entrar" href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Entrar al Muelle</a>
+  </section>
+
+  <section id="bitacora" class="bitacora">
+    <h2>Mi bitácora</h2>
+    <p class="extra fell">Cada cuadro es un día. Los encendidos, directo</p>
+    <div class="cal-marco">
+      <div class="cal" id="cal" role="img" aria-label="Calendario de mis directos"></div>
+    </div>
+    <p class="cal-ley fell">Menos <i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i> Más horas</p>
+    <p class="cifras-tt fell" id="tt-cifras"></p>
+    <a class="tt-link fell" href="https://twitchtracker.com/tajochungo" target="_blank" rel="noopener">Ver todo en TwitchTracker →</a>
+  </section>
+
+  <section id="emotes">
+    <h2>Mis emotes</h2>
+    <ul class="emotes">
+    <li style="--d:0.00s"><img src="/emotes/canal/emote-01.png" alt="Emote 1 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:0.37s"><img src="/emotes/canal/emote-02.png" alt="Emote 2 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:0.74s"><img src="/emotes/canal/emote-03.png" alt="Emote 3 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:1.11s"><img src="/emotes/canal/emote-04.png" alt="Emote 4 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:1.48s"><img src="/emotes/canal/emote-05.png" alt="Emote 5 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:1.85s"><img src="/emotes/canal/emote-06.png" alt="Emote 6 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:2.22s"><img src="/emotes/canal/emote-07.png" alt="Emote 7 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:2.59s"><img src="/emotes/canal/emote-08.png" alt="Emote 8 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:0.36s"><img src="/emotes/canal/emote-11.png" alt="Emote 9 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:0.73s"><img src="/emotes/canal/emote-12.png" alt="Emote 10 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:1.10s"><img src="/emotes/canal/emote-13.png" alt="Emote 11 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:1.47s"><img src="/emotes/canal/emote-15.png" alt="Emote 12 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:1.84s"><img src="/emotes/canal/emote-16.png" alt="Emote 13 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:2.21s"><img src="/emotes/canal/emote-17.png" alt="Emote 14 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:2.58s"><img src="/emotes/canal/emote-21.png" alt="Emote 15 de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:1.10s"><img src="/emotes/canal/emote-animado.gif" alt="Emote animado de Tajochungo" width="256" height="256" loading="lazy"></li>
+    </ul>
+    <p class="nota fell">Todos dibujados por mí. Si eres sub, úsalos en el chat de Twitch y en el Muelle</p>
+  </section>
+
+  <section id="yo" class="yo">
+    <h2>Quién soy</h2>
+    <p class="fell">Soy Tajo y hago directos desde el <span class="num">22</span> de abril de <span class="num">2021</span>. He tenido parones, pero siempre volví, y desde <span class="num">2025</span> no pienso parar.</p>
+    <p class="fell">La comunidad que tengo nació del LoL y de <b>Gangplank</b>, así que eso es lo que te vas a encontrar en mi Twitch.</p>
+    <p class="fell">Quizás no tengo rumbo, pero ya he navegado mucho. Seguiré sin rumbo aparente, <b>pero cada vez con más gente</b>.</p>
+  </section>
+
+  <section id="redes" class="redes">
+    <h2>Mis redes</h2>
+    <nav class="st-socials con-nombre" aria-label="Mis redes">
           <a class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener" aria-label="Twitch"><svg><use href="#i-twitch"/></svg><span>Twitch</span></a>
-          <a class="dc" href="https://discord.gg/3dnbpVxPGH" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#i-discord"/></svg><span>Discord</span></a>
+          <a class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#i-discord"/></svg><span>Discord</span></a>
           <a class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg><span>YouTube</span></a>
           <a class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg><span>TikTok</span></a>
           <a class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg><span>Instagram</span></a>
           <a class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X"><svg><use href="#i-x"/></svg><span>X</span></a>
           <a class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="#i-spotify"/></svg><span>Spotify</span></a>
         </nav>
+    <a class="correo fell" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a>
+  </section>
+
+  <p class="pie fell">© <span class="num">2026</span> Tajochungo</p>
 </main>
 <script>
 // Si hay directo se ve Twitch; si no, el vídeo del camarote.
@@ -97,6 +277,62 @@ body::before, body::after { display: none; }
       .then(function (t) { return !/offline|error|not found|could not/i.test(t); }, function () { return false; }).then(ver);
   }
   mirar(); setInterval(mirar, 60000);
+})();
+</script>
+<script>
+// Cuánta gente hay en el Discord (sale de la invitación; si falla, no se enseña nada)
+(function () {
+  var codigo = "FgJNq4mCGU"; // ← para cambiar la invitación, solo aquí
+  document.querySelectorAll("[data-discord], #dc-entrar").forEach(function (a) { a.href = "https://discord.gg/" + codigo; });
+  fetch("https://discord.com/api/v9/invites/" + codigo + "?with_counts=true").then(function (r) { return r.json(); }).then(function (d) {
+    if (!d.approximate_member_count) return;
+    if (d.guild && d.guild.icon) { var ic = document.getElementById("dc-icono"); ic.src = "https://cdn.discordapp.com/icons/" + d.guild.id + "/" + d.guild.icon + ".png?size=256"; ic.alt = "Icono del Muelle"; ic.hidden = false; }
+    document.getElementById("dc-total").textContent = d.approximate_member_count;
+    document.getElementById("dc-vivos").textContent = d.approximate_presence_count;
+    document.getElementById("dc-cifras").hidden = false;
+  }).catch(function () {});
+})();
+</script>
+<script src="/datos/directos.js?v=2"></script>
+<script>
+// Cuadros de directos: desde el primer día con datos (máximo 26 semanas), de lunes a domingo; cuanto más naranja, más horas.
+(function () {
+  var cal = document.getElementById("cal"), dias = (window.DIRECTOS && DIRECTOS.dias) || {};
+  var MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], SEM = ["lun","mar","mié","jue","vie","sáb","dom"];
+  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var claves = Object.keys(dias).sort(), primero = claves.length ? new Date(claves[0] + "T00:00:00") : hoy;
+  var lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7) - 25 * 7);
+  var lunesDatos = new Date(primero); lunesDatos.setDate(primero.getDate() - ((primero.getDay() + 6) % 7));
+  if (lunesDatos > lunes) lunes = lunesDatos;
+  var semanas = Math.round((hoy - lunes) / 864e5 / 7) + 1;
+  var mesAnt = -1, ultEt = -9, cuenta = 0;
+  for (var w = 0; w < semanas; w++) {
+    var d0 = new Date(lunes); d0.setDate(lunes.getDate() + w * 7);
+    var m = new Date(d0); m.setDate(d0.getDate() + 6);
+    if (m.getMonth() !== mesAnt && w < semanas - 1 && w - ultEt >= 3) { ultEt = w; var e = document.createElement("span"); e.className = "mes"; e.style.gridColumn = (w + 1) + " / span 4"; e.textContent = MESES[m.getMonth()]; cal.appendChild(e); }
+    mesAnt = m.getMonth();
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(d0); d.setDate(d0.getDate() + i);
+      var c = document.createElement("span"), h = dias[iso(d)] || 0, antes = d < primero, n = h <= 0 ? 0 : h < 2 ? 1 : h < 4 ? 2 : h < 6 ? 3 : 4;
+      c.className = "d n" + n + (d > hoy || antes ? " fut" : "") + (+d === +hoy ? " hoy" : "");
+      c.style.gridColumn = w + 1; c.style.gridRow = i + 2;
+      c.title = SEM[i] + " " + d.getDate() + " " + MESES[d.getMonth()] + (h ? ": " + (Math.round(h * 10) / 10).toString().replace(".", ",") + " h" : ": sin directo");
+      if (h) cuenta++;
+      cal.appendChild(c);
+    }
+  }
+  var marco = cal.parentNode; marco.scrollLeft = marco.scrollWidth;
+  var out = document.getElementById("tt-cifras");
+  if (cuenta) out.innerHTML = '<b class="num">' + cuenta + '</b> días en directo desde el <span class="num">' + primero.getDate() + '</span> de ' + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][primero.getMonth()];
+  fetch("https://twitchtracker.com/api/channels/summary/tajochungo").then(function (r) { return r.json(); }).then(function (t) {
+    if (!t || !t.minutes_streamed) return;
+    var p = [];
+    p.push('<b class="num">' + Math.round(t.minutes_streamed / 60) + '</b> horas en los últimos 30 días');
+    p.push('<b class="num">' + t.avg_viewers + '</b> de media');
+    p.push('<b class="num">' + String(t.followers_total).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + '</b> seguidores');
+    out.innerHTML = (out.innerHTML ? out.innerHTML + '<br>' : '') + p.join(' · ');
+  }).catch(function () {});
 })();
 </script>
 </body>
