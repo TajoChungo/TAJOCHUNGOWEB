@@ -293,10 +293,16 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
   }).catch(function () {});
 })();
 </script>
-<script src="/datos/directos.js?v=2"></script>
 <script>
 // Cuadros de directos: desde el primer día con datos (máximo 26 semanas), de lunes a domingo; cuanto más naranja, más horas.
+// Los datos se piden frescos cada hora (la tarea de GitHub los pone al día cada mañana).
 (function () {
+  var s = document.createElement("script");
+  s.src = "/datos/directos.js?h=" + Math.floor(Date.now() / 36e5);
+  s.onload = s.onerror = pintar;
+  document.body.appendChild(s);
+})();
+function pintar() {
   var cal = document.getElementById("cal"), dias = (window.DIRECTOS && DIRECTOS.dias) || {};
   var MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], SEM = ["lun","mar","mié","jue","vie","sáb","dom"];
   function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -333,7 +339,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
     p.push('<b class="num">' + String(t.followers_total).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + '</b> seguidores');
     out.innerHTML = (out.innerHTML ? out.innerHTML + '<br>' : '') + p.join(' · ');
   }).catch(function () {});
-})();
+}
 </script>
 </body>
 </html>
