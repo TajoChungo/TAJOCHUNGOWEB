@@ -15,16 +15,28 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/avatar.png">
-<meta name="theme-color" content="#081113">
+<meta name="theme-color" content="#17605b">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=EB+Garamond:wght@500&display=swap">
 <link rel="stylesheet" href="/web.css?v=1">
 <style>
 html, body { margin: 0; scrollbar-gutter: auto; background: #081113; overflow-x: hidden; }
 body::before, body::after { display: none; }
-.fondo { position: fixed; inset: 0; background: url(/media/madera.jpg) center top / max(1440px, 100vw) auto; }
-.fondo::after { content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, rgba(8,17,19,.15) 0%, rgba(8,17,19,.4) 55%, rgba(8,17,19,.85) 100%); }
+/* Fondo: bajo el agua (mar.js lo oscurece al bajar y pinta las burbujas) */
+.mar { position: fixed; inset: 0; pointer-events: none; overflow: hidden; --luz: .8;
+  background: linear-gradient(180deg, var(--top, #3f8f86) 0%, var(--mid, #17605b) 45%, var(--bot, #08292b) 100%); }
+.mar::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 40%, rgba(2,8,9,.55) 100%); }
+.mar-rayos { position: absolute; inset: 0; opacity: calc(var(--luz) * .9); }
+.mar-rayos i { position: absolute; top: -20%; width: 14vw; min-width: 46px; height: 140%; transform-origin: 50% 0; margin-left: -3vw;
+  background: linear-gradient(90deg, rgba(220,255,248,0), rgba(220,255,248,.16) 50%, rgba(220,255,248,0));
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 80%); mask-image: linear-gradient(180deg, #000, transparent 80%); animation: mar-vaiven 9s ease-in-out infinite alternate; }
+.mar-rayos i:nth-child(1) { left: 12%; --r: 14deg; animation-duration: 11s; }
+.mar-rayos i:nth-child(2) { left: 30%; --r: 8deg; width: 8vw; opacity: .7; animation-duration: 8s; }
+.mar-rayos i:nth-child(3) { left: 48%; --r: 2deg; width: 18vw; animation-duration: 13s; }
+.mar-rayos i:nth-child(4) { left: 66%; --r: -6deg; width: 9vw; opacity: .8; animation-duration: 10s; }
+.mar-rayos i:nth-child(5) { left: 84%; --r: -13deg; animation-duration: 12s; }
+@keyframes mar-vaiven { from { transform: rotate(calc(var(--r) - 3deg)); } to { transform: rotate(calc(var(--r) + 3deg)); } }
+.mar canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fell { font-family: "IM Fell English", Georgia, serif; }
 .num { font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-variant-numeric: lining-nums; }
 main { position: relative; text-align: center; padding: 0 16px; box-sizing: border-box; }
@@ -35,12 +47,11 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 
 /* Cinta de redes */
 .cinta { margin: 0 -16px; overflow: hidden; height: 46px; display: flex; align-items: center;
-  background: linear-gradient(90deg, transparent, rgba(8,17,19,.72) 12%, rgba(8,17,19,.72) 88%, transparent);
   -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .cinta-mueve { display: flex; width: max-content; animation: cinta 38s linear infinite; }
 .cinta:hover .cinta-mueve { animation-play-state: paused; }
 .tira { display: flex; align-items: center; }
-.tira a { --c: var(--ink); display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; font-family: "IM Fell English", Georgia, serif; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; transition: color .2s; }
+.tira a { --c: var(--ink); display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; font-family: "IM Fell English", Georgia, serif; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; transition: color .2s; text-shadow: 0 1px 2px #000, 0 0 10px rgba(2,10,11,.9); }
 .tira a svg { width: 18px; height: 18px; fill: var(--c); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 65%, transparent)); }
 .tira a:hover { color: var(--c); }
 .tira .tw { --c: #a970ff; } .tira .dc { --c: #7983f5; } .tira .yt { --c: #ff4b4b; } .tira .tt { --c: #e9fefd; } .tira .ig { --c: #f56040; } .tira .xx { --c: #e7e9ea; } .tira .sp { --c: #1ed760; }
@@ -138,7 +149,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 .pie { font-size: 15px; color: rgba(233,243,240,.5); padding: 64px 0 28px; margin: 0; }
 
 @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-@media (prefers-reduced-motion: reduce) { .emotes li, .bajar b, .cinta-mueve { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .emotes li, .bajar b, .cinta-mueve, .mar-rayos i { animation: none; } }
 @media (max-width: 620px) {
   .cal { --q: 18px; --g: 4px; grid-template-rows: 16px repeat(7, var(--q)); } .cal .d { border-radius: 3px; } .cal .mes { font-size: 13px; }
   .hay { font-size: 17px; gap: 2px 18px; }
@@ -158,7 +169,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11.1h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2Zm-1.2 17.4h1.8L7.1 4.4H5.1l11.5 15.5Z"/></symbol>
   <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol>
 </svg>
-<div class="fondo" aria-hidden="true"></div>
+<div class="mar" id="mar" aria-hidden="true"><div class="mar-rayos"><i></i><i></i><i></i><i></i><i></i></div><canvas id="mar-fx"></canvas></div>
 <main>
 <div class="cinta" aria-label="Mis redes y contacto">
   <div class="cinta-mueve"><div class="tira"><a class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Twitch</a><a class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a><a class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#i-x"/></svg></a><a class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a><a class="ml" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a></div><div class="tira" aria-hidden="true"><a tabindex="-1" class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Twitch</a><a tabindex="-1" class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a><a tabindex="-1" class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a><a tabindex="-1" class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a tabindex="-1" class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a tabindex="-1" class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#i-x"/></svg></a><a tabindex="-1" class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a><a tabindex="-1" class="ml" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a></div></div>
@@ -257,6 +268,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 
   <p class="pie fell">© <span class="num">2026</span> Tajochungo</p>
 </main>
+<script src="/mar.js?v=1"></script>
 <script>
 // Si hay directo se ve Twitch; si no, el vídeo del camarote.
 (function () {
