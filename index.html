@@ -99,6 +99,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 .cal-marco::-webkit-scrollbar { display: none; }
 .cal { display: inline-grid; grid-auto-flow: column; grid-template-rows: 18px repeat(7, var(--q)); grid-auto-columns: var(--q); gap: var(--g); --q: 22px; --g: 5px; text-align: left; }
 .cal .mes { grid-row: 1; font-family: "IM Fell English", Georgia, serif; font-size: 14px; line-height: 1; color: #c9dcd8; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+.cal .dia { font-family: "IM Fell English", Georgia, serif; font-size: 13px; line-height: var(--q); color: rgba(233,243,240,.55); text-align: right; padding-right: 6px; }
 .cal .d, .cal-ley i { border-radius: 4px; background: rgba(233,243,240,.07); }
 .cal .d.n1, .cal-ley .n1 { background: rgba(240,138,44,.35); }
 .cal .d.n2, .cal-ley .n2 { background: rgba(240,138,44,.6); }
@@ -313,17 +314,18 @@ function pintar() {
   var lunesDatos = new Date(primero); lunesDatos.setDate(primero.getDate() - ((primero.getDay() + 6) % 7));
   if (lunesDatos > lunes) lunes = lunesDatos;
   var semanas = Math.round((hoy - lunes) / 864e5 / 7) + 1;
+  ["L","M","X","J","V","S","D"].forEach(function (l, i) { var e = document.createElement("span"); e.className = "dia"; e.style.gridColumn = 1; e.style.gridRow = i + 2; e.textContent = l; cal.appendChild(e); });
   var mesAnt = -1, ultEt = -9, cuenta = 0;
   for (var w = 0; w < semanas; w++) {
     var d0 = new Date(lunes); d0.setDate(lunes.getDate() + w * 7);
     var m = new Date(d0); m.setDate(d0.getDate() + 6);
-    if (m.getMonth() !== mesAnt && w < semanas - 1 && w - ultEt >= 3) { ultEt = w; var e = document.createElement("span"); e.className = "mes"; e.style.gridColumn = (w + 1) + " / span 4"; e.textContent = MESES[m.getMonth()]; cal.appendChild(e); }
+    if (m.getMonth() !== mesAnt && w < semanas - 1 && w - ultEt >= 2) { ultEt = w; var e = document.createElement("span"); e.className = "mes"; e.style.gridColumn = (w + 2) + " / span 4"; e.textContent = MESES[m.getMonth()]; cal.appendChild(e); }
     mesAnt = m.getMonth();
     for (var i = 0; i < 7; i++) {
       var d = new Date(d0); d.setDate(d0.getDate() + i);
       var c = document.createElement("span"), h = dias[iso(d)] || 0, antes = d < primero, n = h <= 0 ? 0 : h < 2 ? 1 : h < 4 ? 2 : h < 6 ? 3 : 4;
       c.className = "d n" + n + (d > hoy || antes ? " fut" : "") + (+d === +hoy ? " hoy" : "");
-      c.style.gridColumn = w + 1; c.style.gridRow = i + 2;
+      c.style.gridColumn = w + 2; c.style.gridRow = i + 2;
       c.title = SEM[i] + " " + d.getDate() + " " + MESES[d.getMonth()] + (h ? ": " + (Math.round(h * 10) / 10).toString().replace(".", ",") + " h" : ": sin directo");
       if (h) cuenta++;
       cal.appendChild(c);
