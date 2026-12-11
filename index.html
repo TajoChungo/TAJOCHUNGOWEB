@@ -137,7 +137,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @media (prefers-reduced-motion: reduce) { .emotes li, .bajar b, .cinta-mueve { animation: none; } }
 @media (max-width: 620px) {
-  .cal { --q: 10px; --g: 3px; grid-template-rows: 14px repeat(7, var(--q)); } .cal .d { border-radius: 2px; } .cal .mes { font-size: 11px; }
+  .cal { --q: 18px; --g: 4px; grid-template-rows: 16px repeat(7, var(--q)); } .cal .d { border-radius: 3px; } .cal .mes { font-size: 13px; }
   .hay { font-size: 17px; gap: 2px 18px; }
   .emotes { grid-template-columns: repeat(4, 1fr); max-width: 360px; }
     .redes .st-socials { flex-wrap: wrap; gap: 14px 0; max-width: 340px; margin-left: auto; margin-right: auto; }
@@ -294,7 +294,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 })();
 </script>
 <script>
-// Cuadros de directos: desde el primer día con datos (máximo 26 semanas), de lunes a domingo; cuanto más naranja, más horas.
+// Cuadros de directos: los últimos 3 meses (o desde el primer día con datos, si hay menos), de lunes a domingo; cuanto más naranja, más horas.
 // Los datos se piden frescos cada hora (la tarea de GitHub los pone al día cada mañana).
 (function () {
   var s = document.createElement("script");
@@ -307,8 +307,9 @@ function pintar() {
   var MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], SEM = ["lun","mar","mié","jue","vie","sáb","dom"];
   function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  function antesDe(d) { return primero < d; }
   var claves = Object.keys(dias).sort(), primero = claves.length ? new Date(claves[0] + "T00:00:00") : hoy;
-  var lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7) - 25 * 7);
+  var lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7) - 12 * 7); // 13 semanas = 3 meses
   var lunesDatos = new Date(primero); lunesDatos.setDate(primero.getDate() - ((primero.getDay() + 6) % 7));
   if (lunesDatos > lunes) lunes = lunesDatos;
   var semanas = Math.round((hoy - lunes) / 864e5 / 7) + 1;
@@ -330,7 +331,8 @@ function pintar() {
   }
   var marco = cal.parentNode; marco.scrollLeft = marco.scrollWidth;
   var out = document.getElementById("tt-cifras");
-  if (cuenta) out.innerHTML = '<b class="num">' + cuenta + '</b> días en directo desde el <span class="num">' + primero.getDate() + '</span> de ' + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][primero.getMonth()];
+  var desde = antesDe(lunes) ? lunes : primero;
+  if (cuenta) out.innerHTML = '<b class="num">' + cuenta + '</b> días en directo desde el <span class="num">' + desde.getDate() + '</span> de ' + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][desde.getMonth()];
   fetch("https://twitchtracker.com/api/channels/summary/tajochungo").then(function (r) { return r.json(); }).then(function (t) {
     if (!t || !t.minutes_streamed) return;
     var p = [];
