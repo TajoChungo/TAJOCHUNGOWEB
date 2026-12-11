@@ -1,0 +1,50 @@
+# Cada mañana pone al día los cuadros de directos y el historial de Twitch de la web, y la publica sola.
+# También se puede lanzar a mano: GitHub → Actions → "Actualizar datos de la web" → Run workflow.
+name: Actualizar datos de la web
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # 6:17 o 7:17 en España (según horario de invierno o verano)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Pedir los datos a Twitch
+        id: datos
+        continue-on-error: true
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: node .github/actualizar/actualizar.mjs
+
+      - name: Guardar y publicar si algo ha cambiado
+        run: |
+          git config user.name "Actualizador de la web"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos media/lol
+          if git diff --cached --quiet; then
+            echo "Nada nuevo hoy."
+          else
+            git commit -m "Datos del día ($(TZ=Europe/Madrid date +%d/%m/%Y))"
+            git push
+          fi
+
+      # Si alguna parte falló (clave caducada, API caída…), la tarea sale en rojo y GitHub te avisa por correo
+      - name: Avisar si algo falló
+        if: steps.datos.outcome == 'failure'
+        run: exit 1
