@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#081113">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=EB+Garamond:wght@500&display=swap">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="stylesheet" href="/web.css?v=1">
 <style>
 html, body { margin: 0; scrollbar-gutter: auto; background: #081113; overflow-x: hidden; }
 body::before, body::after { display: none; }
@@ -44,7 +44,6 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 .tira a svg { width: 18px; height: 18px; fill: var(--c); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 65%, transparent)); }
 .tira a:hover { color: var(--c); }
 .tira .tw { --c: #a970ff; } .tira .dc { --c: #7983f5; } .tira .yt { --c: #ff4b4b; } .tira .tt { --c: #e9fefd; } .tira .ig { --c: #f56040; } .tira .xx { --c: #e7e9ea; } .tira .sp { --c: #1ed760; }
-.tira .lol { color: #e8c37a; } .tira .lol:hover { color: #ffd98f; }
 .tira .ml { color: var(--glow); text-shadow: 0 0 10px rgba(111,245,216,.45); }
 .tira a + a::before { content: "✦"; color: var(--orange); opacity: .7; margin-right: 22px; margin-left: -22px; font-size: 12px; }
 @keyframes cinta { to { transform: translateX(-50%); } }
@@ -113,6 +112,9 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 .cifras-tt { font-size: 19px; color: var(--ink); margin: 18px 0 0; }
 .cifras-tt b { color: var(--orange); font-weight: 400; text-shadow: 0 0 8px rgba(240,138,44,.6), 0 1px 2px #000; }
 .tt-link { display: inline-block; margin-top: 10px; font-size: 19px; color: var(--glow); text-decoration: none; text-shadow: 0 0 10px rgba(111,245,216,.45), 0 1px 2px #000; transition: text-shadow .2s; }
+.enlaces-stats { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 34px; margin: 10px 0 0; }
+.enlaces-stats .tt-link { margin-top: 0; display: inline-flex; align-items: center; }
+.lol-link img { width: 1.3em; height: 1.3em; border-radius: 50%; margin-right: .4em; box-shadow: 0 0 0 1.5px rgba(111,245,216,.8), 0 0 10px rgba(111,245,216,.45); }
 .tt-link:hover { text-shadow: 0 0 18px rgba(111,245,216,.9), 0 1px 2px #000; }
 
 /* Emotes */
@@ -159,7 +161,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 <div class="fondo" aria-hidden="true"></div>
 <main>
 <div class="cinta" aria-label="Mis redes y contacto">
-  <div class="cinta-mueve"><div class="tira"><a class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Twitch</a><a class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a><a class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#i-x"/></svg></a><a class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a><a class="lol" href="https://www.op.gg/summoners/euw/Barril%20Senil-TTV" target="_blank" rel="noopener">Mi LoL · Barril Senil</a><a class="ml" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a></div><div class="tira" aria-hidden="true"><a tabindex="-1" class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Twitch</a><a tabindex="-1" class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a><a tabindex="-1" class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a><a tabindex="-1" class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a tabindex="-1" class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a tabindex="-1" class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#i-x"/></svg></a><a tabindex="-1" class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a><a tabindex="-1" class="lol" href="https://www.op.gg/summoners/euw/Barril%20Senil-TTV" target="_blank" rel="noopener">Mi LoL · Barril Senil</a><a tabindex="-1" class="ml" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a></div></div>
+  <div class="cinta-mueve"><div class="tira"><a class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Twitch</a><a class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a><a class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a><a class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#i-x"/></svg></a><a class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a><a class="ml" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a></div><div class="tira" aria-hidden="true"><a tabindex="-1" class="tw" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Twitch</a><a tabindex="-1" class="dc" data-discord href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a><a tabindex="-1" class="yt" href="https://www.youtube.com/@Tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a><a tabindex="-1" class="tt" href="https://www.tiktok.com/@tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a tabindex="-1" class="ig" href="https://www.instagram.com/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a tabindex="-1" class="xx" href="https://x.com/tajochungo" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg aria-hidden="true"><use href="#i-x"/></svg></a><a tabindex="-1" class="sp" href="https://open.spotify.com/user/31vsihhfgxpq2ytsev3mcqumsfri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a><a tabindex="-1" class="ml" href="mailto:contact@tajochungo.com">contact@tajochungo.com</a></div></div>
 </div>
   <section class="cabeza">
     <h1>Tajochungo</h1>
@@ -206,28 +208,28 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
     </div>
     <p class="cal-ley fell">Menos <i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i> Más horas</p>
     <p class="cifras-tt fell" id="tt-cifras"></p>
-    <a class="tt-link fell" href="https://twitchtracker.com/tajochungo" target="_blank" rel="noopener">Ver todo en TwitchTracker →</a>
+    <p class="enlaces-stats fell"><a class="tt-link" href="https://twitchtracker.com/tajochungo" target="_blank" rel="noopener">Ver todo en TwitchTracker →</a><a class="tt-link lol-link" href="https://www.op.gg/summoners/euw/Barril%20Senil-TTV" target="_blank" rel="noopener"><img src="/media/lol/icono-1103.webp" alt="" width="160" height="160">Mi LoL en op.gg →</a></p>
   </section>
 
   <section id="emotes">
     <h2>Mis emotes</h2>
     <ul class="emotes">
-    <li style="--d:0.00s"><img src="/emotes/canal/emote-01.png" alt="Emote 1 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:0.37s"><img src="/emotes/canal/emote-02.png" alt="Emote 2 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:0.74s"><img src="/emotes/canal/emote-03.png" alt="Emote 3 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:1.11s"><img src="/emotes/canal/emote-04.png" alt="Emote 4 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:1.48s"><img src="/emotes/canal/emote-05.png" alt="Emote 5 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:1.85s"><img src="/emotes/canal/emote-06.png" alt="Emote 6 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:2.22s"><img src="/emotes/canal/emote-07.png" alt="Emote 7 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:2.59s"><img src="/emotes/canal/emote-08.png" alt="Emote 8 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:0.36s"><img src="/emotes/canal/emote-11.png" alt="Emote 9 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:0.73s"><img src="/emotes/canal/emote-12.png" alt="Emote 10 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:1.10s"><img src="/emotes/canal/emote-13.png" alt="Emote 11 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:1.47s"><img src="/emotes/canal/emote-15.png" alt="Emote 12 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:1.84s"><img src="/emotes/canal/emote-16.png" alt="Emote 13 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:2.21s"><img src="/emotes/canal/emote-17.png" alt="Emote 14 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:2.58s"><img src="/emotes/canal/emote-21.png" alt="Emote 15 de Tajochungo" width="256" height="256" loading="lazy"></li>
-    <li style="--d:1.10s"><img src="/emotes/canal/emote-animado.gif" alt="Emote animado de Tajochungo" width="256" height="256" loading="lazy"></li>
+    <li style="--d:0.00s"><img src="/emotes/canal/emote-01-192.webp" alt="Emote 1 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:0.37s"><img src="/emotes/canal/emote-02-192.webp" alt="Emote 2 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:0.74s"><img src="/emotes/canal/emote-03-192.webp" alt="Emote 3 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:1.11s"><img src="/emotes/canal/emote-04-192.webp" alt="Emote 4 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:1.48s"><img src="/emotes/canal/emote-05-192.webp" alt="Emote 5 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:1.85s"><img src="/emotes/canal/emote-06-192.webp" alt="Emote 6 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:2.22s"><img src="/emotes/canal/emote-07-192.webp" alt="Emote 7 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:2.59s"><img src="/emotes/canal/emote-08-192.webp" alt="Emote 8 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:0.36s"><img src="/emotes/canal/emote-11-192.webp" alt="Emote 9 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:0.73s"><img src="/emotes/canal/emote-12-192.webp" alt="Emote 10 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:1.10s"><img src="/emotes/canal/emote-13-192.webp" alt="Emote 11 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:1.47s"><img src="/emotes/canal/emote-15-192.webp" alt="Emote 12 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:1.84s"><img src="/emotes/canal/emote-16-192.webp" alt="Emote 13 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:2.21s"><img src="/emotes/canal/emote-17-192.webp" alt="Emote 14 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:2.58s"><img src="/emotes/canal/emote-21-192.webp" alt="Emote 15 de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
+    <li style="--d:1.10s"><img src="/emotes/canal/emote-animado-192.webp" alt="Emote animado de Tajochungo" width="192" height="192" decoding="async" loading="lazy"></li>
     </ul>
     <p class="nota fell">Todos dibujados por mí. Si eres sub, úsalos en el chat de Twitch y en el Muelle</p>
   </section>
@@ -277,7 +279,8 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
     Promise.race([fetch("https://decapi.me/twitch/uptime/tajochungo").then(function (r) { return r.text(); }), new Promise(function (_, no) { setTimeout(no, 6000); })])
       .then(function (t) { return !/offline|error|not found|could not/i.test(t); }, function () { return false; }).then(ver);
   }
-  mirar(); setInterval(mirar, 60000);
+  mirar(); setInterval(function () { if (!document.hidden) mirar(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) mirar(); });
 })();
 </script>
 <script>
