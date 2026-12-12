@@ -350,12 +350,15 @@ function pintar() {
   var out = document.getElementById("tt-cifras");
   var desde = antesDe(lunes) ? lunes : primero;
   if (cuenta) out.innerHTML = '<b class="num">' + cuenta + '</b> días en directo desde el <span class="num">' + desde.getDate() + '</span> de ' + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][desde.getMonth()];
-  fetch("https://twitchtracker.com/api/channels/summary/tajochungo").then(function (r) { return r.json(); }).then(function (t) {
+  // Los seguidores salen de Twitch al momento; si falla, el dato de TwitchTracker, que va con retraso
+  var seguidores = Promise.race([fetch("https://decapi.me/twitch/followcount/tajochungo").then(function (r) { return r.text(); }), new Promise(function (ok) { setTimeout(ok, 5000, ""); })]).catch(function () { return ""; });
+  Promise.all([fetch("https://twitchtracker.com/api/channels/summary/tajochungo").then(function (r) { return r.json(); }), seguidores]).then(function (d) {
+    var t = d[0], seg = /^\d+$/.test(d[1].trim()) ? d[1].trim() : t && t.followers_total;
     if (!t || !t.minutes_streamed) return;
     var p = [];
     p.push('<b class="num">' + Math.round(t.minutes_streamed / 60) + '</b> horas en los últimos 30 días');
     p.push('<b class="num">' + t.avg_viewers + '</b> de media');
-    p.push('<b class="num">' + String(t.followers_total).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + '</b> seguidores');
+    p.push('<b class="num">' + String(seg).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + '</b> seguidores');
     out.innerHTML = (out.innerHTML ? out.innerHTML + '<br>' : '') + p.join(' · ');
   }).catch(function () {});
 }
