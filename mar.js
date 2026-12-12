@@ -15,7 +15,7 @@
   function profundidad() {
     var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     var d = Math.min(1, Math.max(0, scrollY / max));
-    d = .18 + d * .82; // arriba ya estamos algo hundidos: el texto se lee
+    d = .34 + d * .66; // arriba ya estamos hundidos: no deslumbra y el texto se lee
     if (Math.abs(d - hondo) < .004) return;
     hondo = d;
     mar.style.setProperty("--top", col(C_TOP, d));

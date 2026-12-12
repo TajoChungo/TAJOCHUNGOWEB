@@ -25,8 +25,8 @@ body::before, body::after { display: none; }
 /* Fondo: bajo el agua (mar.js lo oscurece al bajar y pinta las burbujas) */
 .mar { position: fixed; inset: 0; pointer-events: none; overflow: hidden; --luz: .8;
   background: linear-gradient(180deg, var(--top, #3f8f86) 0%, var(--mid, #17605b) 45%, var(--bot, #08292b) 100%); }
-.mar::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 40%, rgba(2,8,9,.55) 100%); }
-.mar-rayos { position: absolute; inset: 0; opacity: calc(var(--luz) * .9); }
+.mar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,10,11,.55) 0, rgba(2,10,11,0) 120px), radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 40%, rgba(2,8,9,.55) 100%); }
+.mar-rayos { position: absolute; inset: 0; opacity: calc(var(--luz) * .55); }
 .mar-rayos i { position: absolute; top: -20%; width: 14vw; min-width: 46px; height: 140%; transform-origin: 50% 0; margin-left: -3vw;
   background: linear-gradient(90deg, rgba(220,255,248,0), rgba(220,255,248,.16) 50%, rgba(220,255,248,0));
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 80%); mask-image: linear-gradient(180deg, #000, transparent 80%); animation: mar-vaiven 9s ease-in-out infinite alternate; }
@@ -52,7 +52,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 .cinta:hover .cinta-mueve { animation-play-state: paused; }
 .tira { display: flex; align-items: center; }
 .tira a { --c: var(--ink); display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; font-family: "IM Fell English", Georgia, serif; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; transition: color .2s; text-shadow: 0 1px 2px #000, 0 0 10px rgba(2,10,11,.9); }
-.tira a svg { width: 18px; height: 18px; fill: var(--c); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 65%, transparent)); }
+.tira a svg { width: 18px; height: 18px; fill: var(--c); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 80%, transparent)) drop-shadow(0 1px 2px #000); }
 .tira a:hover { color: var(--c); }
 .tira .tw { --c: #a970ff; } .tira .dc { --c: #7983f5; } .tira .yt { --c: #ff4b4b; } .tira .tt { --c: #e9fefd; } .tira .ig { --c: #f56040; } .tira .xx { --c: #e7e9ea; } .tira .sp { --c: #1ed760; }
 .tira .ml { color: var(--glow); text-shadow: 0 0 10px rgba(111,245,216,.45); }
@@ -75,7 +75,13 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 .ir-twitch { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-family: var(--f-display); font-size: clamp(26px, 3vw, 34px); line-height: 1; color: #b98bff; text-decoration: none;
   text-shadow: 0 0 8px rgba(169,112,255,.9), 0 0 24px rgba(169,112,255,.5), 0 2px 4px #000; transition: transform .2s, filter .2s; }
 .ir-twitch svg { width: .95em; height: .95em; fill: currentColor; filter: drop-shadow(0 0 8px rgba(169,112,255,.8)); }
-.ir-twitch:hover, .ir-twitch:focus-visible { transform: translateY(-3px); filter: brightness(1.25); }
+.canales { display: flex; justify-content: center; align-items: flex-start; gap: 10px clamp(26px, 6vw, 84px); }
+.canal { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.canal:hover .ir-twitch, .canal:focus-visible .ir-twitch { transform: translateY(-3px); filter: brightness(1.25); }
+.canal .que { margin-top: 7px; font-size: 18px; line-height: 1.25; color: #c9dcd8; text-shadow: 0 1px 2px #000; text-wrap: balance; }
+.canal .ya { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 10px rgba(255,79,79,.9); }
+.canal .ya[hidden] { display: none; }
+@media (max-width: 600px) { .canales { gap: 18px; } .canal { flex: 1 1 0; min-width: 0; } .canal .ir-twitch { gap: 7px; font-size: clamp(21px, 6.4vw, 26px); white-space: nowrap; } .canal .que { font-size: 17px; } }
 .bajar { margin-top: clamp(14px, 4vh, 40px); font-size: 17px; color: #c9dcd8; text-decoration: none; text-shadow: 0 1px 2px #000; transition: color .2s; }
 .bajar b { display: block; margin: 0 auto; font-family: "Segoe UI Symbol", "Noto Sans Symbols", serif; font-size: 30px; line-height: 1; font-weight: 400; color: var(--brass); text-shadow: 0 0 10px rgba(0,0,0,.6); animation: flota 1.8s ease-in-out infinite; }
 .bajar:hover b { filter: brightness(1.3); }
@@ -181,7 +187,10 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
       <video id="off" src="/media/offline.mp4" poster="/media/offline-poster.webp" muted loop playsinline autoplay></video>
     </div>
     <a class="estado fell" id="estado" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener">Ahora no estoy en directo</a>
-    <a class="ir-twitch" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Ir a mi Twitch</a>
+    <div class="canales">
+      <a class="canal" data-canal="tajochungo" href="https://www.twitch.tv/tajochungo" target="_blank" rel="noopener"><span class="ir-twitch"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Tajochungo</span><span class="que fell"><i class="ya" role="img" aria-label="En directo" hidden></i>LoL y Gangplank</span></a>
+      <a class="canal" data-canal="tajosolaz" href="https://www.twitch.tv/tajosolaz" target="_blank" rel="noopener"><span class="ir-twitch"><svg aria-hidden="true"><use href="#i-twitch"/></svg>Tajo Solaz</span><span class="que fell"><i class="ya" role="img" aria-label="En directo" hidden></i>Minis, dibujo, WoW y charla</span></a>
+    </div>
     <a class="bajar" href="#horario" aria-label="Bajar"><b aria-hidden="true">⚓︎</b></a>
   </section>
 
@@ -195,7 +204,6 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
   <section id="discord" class="muelle">
     <img class="dc-icono" id="dc-icono" alt="" width="96" height="96" hidden>
     <h2>El Muelle</h2>
-    <p class="intro fell">Mi Discord, donde seguimos cuando se apaga el directo</p>
     <p class="cifras fell" id="dc-cifras" hidden><span class="num" id="dc-total"></span> piratas · <span class="vivos"><span class="num" id="dc-vivos"></span> conectados ahora</span></p>
     <ul class="hay fell">
       <li>Aviso de cada directo</li>
@@ -207,7 +215,7 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
       <li>Radio con temazos</li>
       <li>Voz para jugar juntos</li>
     </ul>
-    <p class="extra sub fell">¿Eres sub en Twitch? En el Muelle tienes tu rol, <b>Tajochunger</b>, y puedes usar mis emotes</p>
+    <p class="extra sub fell">Si eres sub en Twitch, tienes rol propio y puedes usar mis emotes</p>
     <a class="entrar" id="dc-entrar" href="https://discord.gg/FgJNq4mCGU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-discord"/></svg>Entrar al Muelle</a>
   </section>
 
@@ -268,28 +276,38 @@ p { text-shadow: 0 1px 2px #000, 0 0 14px #081113; }
 
   <p class="pie fell">© <span class="num">2026</span> Tajochungo</p>
 </main>
-<script src="/mar.js?v=1"></script>
+<script src="/mar.js?v=2"></script>
 <script>
-// Si hay directo se ve Twitch; si no, el vídeo del camarote.
+// Se ve el canal que esté en directo (si están los dos, el primero); si no hay ninguno, el vídeo del camarote.
 (function () {
-  var tele = document.getElementById("tele"), off = document.getElementById("off"), est = document.getElementById("estado"), vivo = false;
-  function ver(live) {
-    if (live === vivo) return;
-    vivo = live;
+  var CANALES = [{ id: "tajochungo", nombre: "Tajochungo" }, { id: "tajosolaz", nombre: "Tajo Solaz" }];
+  var tele = document.getElementById("tele"), off = document.getElementById("off"), est = document.getElementById("estado"), puesto = null;
+  function ver() {
+    CANALES.forEach(function (c) { document.querySelector('[data-canal="' + c.id + '"] .ya').hidden = !c.vivo; });
+    var c = CANALES.filter(function (c) { return c.vivo; })[0] || null;
+    if (c === puesto) return;
+    puesto = c;
     var f = tele.querySelector("iframe"); if (f) f.remove();
-    off.hidden = live;
-    est.className = "estado" + (live ? " on" : "");
-    est.textContent = live ? "En directo en Twitch" : "Ahora no estoy en directo";
-    if (!live) { off.play().catch(function () {}); return; }
+    off.hidden = !!c;
+    est.className = "estado fell" + (c ? " on" : "");
+    est.textContent = c ? "Ahora mismo, en directo en " + c.nombre : "Ahora no estoy en directo";
+    est.href = "https://www.twitch.tv/" + (c || CANALES[0]).id;
+    if (!c) { off.play().catch(function () {}); return; }
     off.pause();
     f = document.createElement("iframe");
-    f.title = "Directo de Tajochungo en Twitch"; f.allowFullscreen = true; f.setAttribute("allow", "autoplay; fullscreen");
-    f.src = "https://player.twitch.tv/?channel=tajochungo&parent=" + location.hostname + "&parent=tajochungo.com&parent=www.tajochungo.com&muted=true&autoplay=true";
+    f.title = "Directo de " + c.nombre + " en Twitch"; f.allowFullscreen = true; f.setAttribute("allow", "autoplay; fullscreen");
+    f.src = "https://player.twitch.tv/?channel=" + c.id + "&parent=" + location.hostname + "&parent=tajochungo.com&parent=www.tajochungo.com&muted=true&autoplay=true";
     tele.appendChild(f);
   }
+  // Si la consulta falla, ese canal se queda como estaba: un fallo suelto no corta el directo
+  var mirando = false; // una consulta cada vez, para que una lenta no pise a la siguiente
   function mirar() {
-    Promise.race([fetch("https://decapi.me/twitch/uptime/tajochungo").then(function (r) { return r.text(); }), new Promise(function (_, no) { setTimeout(no, 6000); })])
-      .then(function (t) { return !/offline|error|not found|could not/i.test(t); }, function () { return false; }).then(ver);
+    if (mirando) return;
+    mirando = true;
+    Promise.all(CANALES.map(function (c) {
+      return Promise.race([fetch("https://decapi.me/twitch/uptime/" + c.id).then(function (r) { if (!r.ok) throw 0; return r.text(); }), new Promise(function (_, no) { setTimeout(no, 6000); })])
+        .then(function (t) { if (/offline|not found/i.test(t)) c.vivo = false; else if (/\d+ (second|minute|hour|day|week)/i.test(t)) c.vivo = true; }, function () {});
+    })).then(function () { mirando = false; ver(); });
   }
   mirar(); setInterval(function () { if (!document.hidden) mirar(); }, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) mirar(); });
