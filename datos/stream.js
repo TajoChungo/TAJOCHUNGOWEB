@@ -1,7 +1,7 @@
 // Datos del canal de Twitch. Los actualiza sola la tarea diaria de GitHub (.github/workflows/actualizar.yml).
 // meses: [mes, horas en directo, media de espectadores, pico de espectadores, seguidores al final del mes, seguidores ganados]
 var STREAM_DATOS = {
-  "actualizado": "2026-12-13",
+  "actualizado": "2026-12-14",
   "seguidores": 2301,
   "dias": 742,
   "meses": [
