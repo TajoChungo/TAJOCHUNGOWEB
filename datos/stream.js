@@ -2,7 +2,7 @@
 // meses: [mes, horas en directo, media de espectadores, pico de espectadores, seguidores al final del mes, seguidores ganados]
 var STREAM_DATOS = {
   "actualizado": "2026-12-21",
-  "seguidores": 2444,
+  "seguidores": 2464,
   "dias": 749,
   "meses": [
     ["2021-04",11.3,7,10,23,15],
@@ -58,7 +58,7 @@ var STREAM_DATOS = {
     ["2026-09",103,17,105,2148,87],
     ["2026-10",89.5,16,40,2202,54],
     ["2026-11",171.3,0,0,2302,0],
-    ["2026-12",55.1,0,0,2444,142]
+    ["2026-12",55.1,0,0,2464,162]
   ],
   "base": "2026-10-30",
   "vods": [
