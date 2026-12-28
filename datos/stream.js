@@ -1,9 +1,9 @@
 // Datos del canal de Twitch. Los actualiza sola la tarea diaria de GitHub (.github/workflows/actualizar.yml).
 // meses: [mes, horas en directo, media de espectadores, pico de espectadores, seguidores al final del mes, seguidores ganados]
 var STREAM_DATOS = {
-  "actualizado": "2026-12-27",
-  "seguidores": 2590,
-  "dias": 754,
+  "actualizado": "2026-12-28",
+  "seguidores": 2601,
+  "dias": 755,
   "meses": [
     ["2021-04",11.3,7,10,23,15],
     ["2021-05",85.9,7,12,136,113],
@@ -58,7 +58,7 @@ var STREAM_DATOS = {
     ["2026-09",103,17,105,2148,87],
     ["2026-10",89.5,16,40,2202,54],
     ["2026-11",171.3,0,0,2302,0],
-    ["2026-12",90.4,0,0,2590,288]
+    ["2026-12",97.6,0,0,2601,299]
   ],
   "base": "2026-10-30",
   "vods": [
@@ -111,6 +111,7 @@ var STREAM_DATOS = {
     ["2966996532","2026-12-23",5.1],
     ["2968053503","2026-12-25",4.3],
     ["2968551846","2026-12-25",3.6],
-    ["2969554552","2026-12-26",6.8]
+    ["2969554552","2026-12-26",6.8],
+    ["2970382573","2026-12-27",7.2]
   ]
 };
