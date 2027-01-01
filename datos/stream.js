@@ -2,7 +2,7 @@
 // meses: [mes, horas en directo, media de espectadores, pico de espectadores, seguidores al final del mes, seguidores ganados]
 var STREAM_DATOS = {
   "actualizado": "2027-01-01",
-  "seguidores": 2643,
+  "seguidores": 2646,
   "dias": 758,
   "meses": [
     ["2021-04",11.3,7,10,23,15],
