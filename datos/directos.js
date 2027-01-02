@@ -1,8 +1,9 @@
 // Días con directo y horas de cada uno (para los cuadros de la portada).
 // Formato: "AAAA-MM-DD": horas (hora de Madrid). Hasta el 07/12/2026 sacado a mano de TwitchTracker; desde ahí lo pone al día cada mañana la tarea de GitHub con la API de Twitch.
 var DIRECTOS = {
-  "actualizado": "2027-01-01",
+  "actualizado": "2027-01-02",
   "dias": {
+    "2027-01-01": 8.7,
     "2026-12-30": 6.3,
     "2026-12-29": 5.7,
     "2026-12-28": 3.9,
